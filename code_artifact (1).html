@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>반일오행 | NIGHT RECORD · 00:00</title>
+
+  <!-- Friendly Rounded Korean Fonts: Jua (Headings) & Pretendard (Body) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B132B',
+            surface: '#16213E',
+            card: '#1C2541',
+            offwhite: '#F8F9FA',
+            amberWarm: '#E0A96D',
+            amberSoft: '#F3D5B5',
+            peach: '#F4A261',
+          },
+          fontFamily: {
+            display: ['"Jua"', '"Pretendard Variable"', 'sans-serif'],
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B132B;
+      color: #F8F9FA;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Cozy warm streetlamp ambient glows */
+    .glow-top {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(224, 169, 109, 0.22) 0%, rgba(224, 169, 109, 0.06) 45%, rgba(11, 19, 43, 0) 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-bottom {
+      position: fixed;
+      bottom: -140px;
+      right: -80px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(244, 162, 97, 0.14) 0%, rgba(11, 19, 43, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle twinkling stars */
+    .sparkle {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle var(--dur, 4.5s) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: translateY(0) scale(0.9); }
+      50% { opacity: 0.85; transform: translateY(-6px) scale(1.15); }
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Playful button hover */
+    .btn-friendly {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .btn-friendly:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+    .btn-friendly:active {
+      transform: translateY(0) scale(0.97);
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen relative selection:bg-amberWarm selection:text-navy">
+
+  <!-- Ambient Glows & Stars -->
+  <div class="glow-top" aria-hidden="true"></div>
+  <div class="glow-bottom" aria-hidden="true"></div>
+  <div id="sparkle-field" aria-hidden="true"></div>
+
+  <!-- Mobile-First Main Container -->
+  <main class="relative z-10 w-full max-w-md mx-auto px-5 pb-20">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="min-h-[95vh] flex flex-col items-center justify-center text-center pt-10 pb-12">
+      <!-- Brand Title -->
+      <h1 class="font-display text-6xl sm:text-7xl tracking-wide text-offwhite drop-shadow-[0_4px_18px_rgba(224,169,109,0.28)] leading-none">
+        반일오행
+      </h1>
+      <p class="font-display text-lg sm:text-xl text-amberWarm mt-2.5 tracking-wide">
+        반복되는 일상에서 오는 행복
+      </p>
+
+      <!-- Event Title Pill & Tagline -->
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface border border-amberWarm/40 text-amberSoft text-xs font-semibold tracking-wider mt-7 mb-3 shadow-sm">
+        <span>✨</span>
+        <span>NIGHT RECORD · 00:00</span>
+      </div>
+      <p class="text-[16px] text-offwhite/90 font-medium leading-relaxed">
+        2026년의 마지막 페이지, 구래동.
+      </p>
+
+      <!-- Info Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+        <span class="px-3.5 py-1.5 rounded-full bg-card border border-offwhite/15 text-[12px] text-offwhite font-medium">
+          🗓️ 2026. 12. 31(목) 22:00 ~ 00:15
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full bg-card border border-offwhite/15 text-[12px] text-offwhite font-medium">
+          📍 김포 구래동 문화의 거리
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full bg-amberWarm/20 border border-amberWarm/50 text-[12px] text-amberSoft font-semibold">
+          🎉 무료 입장
+        </span>
+      </div>
+
+      <!-- Live Countdown Timer -->
+      <div class="w-full mt-8 mb-8 rounded-3xl bg-surface/90 border border-amberWarm/30 backdrop-blur-md p-5 shadow-[0_12px_32px_rgba(0,0,0,0.28)]">
+        <p class="font-display text-sm text-amberSoft tracking-wide mb-3.5">
+          2027년 새해까지 남은 시간 ⏰
+        </p>
+        <div class="grid grid-cols-4 gap-2.5" id="countdown-grid">
+          <div class="rounded-2xl bg-card border border-amberWarm/25 py-3 px-1 flex flex-col items-center">
+            <span id="cd-days" class="font-display text-2xl sm:text-3xl text-offwhite tabular-nums leading-none">00</span>
+            <span class="text-[11px] text-offwhite/70 mt-1.5 font-medium">일</span>
+          </div>
+          <div class="rounded-2xl bg-card border border-amberWarm/25 py-3 px-1 flex flex-col items-center">
+            <span id="cd-hours" class="font-display text-2xl sm:text-3xl text-offwhite tabular-nums leading-none">00</span>
+            <span class="text-[11px] text-offwhite/70 mt-1.5 font-medium">시</span>
+          </div>
+          <div class="rounded-2xl bg-card border border-amberWarm/25 py-3 px-1 flex flex-col items-center">
+            <span id="cd-minutes" class="font-display text-2xl sm:text-3xl text-offwhite tabular-nums leading-none">00</span>
+            <span class="text-[11px] text-offwhite/70 mt-1.5 font-medium">분</span>
+          </div>
+          <div class="rounded-2xl bg-amberWarm/20 border border-amberWarm/60 py-3 px-1 flex flex-col items-center">
+            <span id="cd-seconds" class="font-display text-2xl sm:text-3xl text-amberWarm tabular-nums leading-none">00</span>
+            <span class="text-[11px] text-amberSoft mt-1.5 font-semibold">초</span>
+          </div>
+        </div>
+        <p id="cd-happy" class="hidden py-3 font-display text-3xl text-amberWarm tracking-wide">
+          HAPPY 2027!
+        </p>
+      </div>
+
+      <!-- Smooth Scroll CTA Button -->
+      <a
+        href="#program"
+        class="btn-friendly inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded-full bg-amberWarm text-navy font-display text-lg tracking-wide shadow-[0_10px_24px_rgba(224,169,109,0.3)]"
+      >
+        <span>라인업 &amp; 타임테이블 보기</span>
+        <span>↓</span>
+      </a>
+    </section>
+
+    <!-- 2. FOUNDER GREETING CARD (ABOUT) -->
+    <section id="about" class="py-12 reveal">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amberWarm/20 text-amberWarm font-display text-sm mb-2">
+          안녕하세요!
+        </span>
+        <h2 class="font-display text-3xl text-offwhite">
+          23살 청년의 진심 한 스푼 💛
+        </h2>
+      </div>
+
+      <div class="rounded-3xl bg-surface border border-amberWarm/30 p-6 sm:p-7 shadow-[0_12px_30px_rgba(0,0,0,0.22)] relative overflow-hidden">
+        <span class="absolute top-3 right-5 text-5xl font-display text-amberWarm/15 select-none">“</span>
+        <p class="text-[15.5px] leading-[1.9] text-offwhite font-normal relative z-10">
+          안녕하세요 23살 한 청년입니다. 3년간 14가지의 일을 하며 살아오다가 이번이 아니면 내가 하고싶고 잘하는 걸 엉망으로 할 수 있는 시기가 지나겠구나 라는 생각을 하면서 이 행사를 기획하게 되었습니다. 맨땅에 해딩하자라는 생각으로 무작정 시청에 전화도 하고 메일도 보내고 주변 가게들과 아파트를 돌아다니며 동의를 구해 이 행사가 열리게 되었습니다!! 저의 좋은 기운과 행복을 여러분들께 선물해드리고싶습니다!! 같이 즐기면서 모든 근심걱정 내려놓고 새해를 행복하게 맞이해요!!!!
+        </p>
+        <div class="mt-5 pt-4 border-t border-offwhite/10 flex items-center justify-end text-sm text-amberSoft font-display">
+          - 반일오행 드림 ✨
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROGRAM & LINEUP SECTION -->
+    <section id="program" class="py-12 reveal">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amberWarm/20 text-amberWarm font-display text-sm mb-2">
+          라인업 &amp; 프로그램
+        </span>
+        <h2 class="font-display text-3xl text-offwhite">
+          출연진 &amp; 프로그램 🎶
+        </h2>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Card 1: LIVE STAGE -->
+        <article class="rounded-3xl bg-[#141E3A] border-2 border-[#E0A96D] p-5 sm:p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-display text-xl text-offwhite flex items-center gap-2">
+              <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-amberWarm text-navy text-xs font-bold">01</span>
+              <span>LIVE STAGE</span>
+            </h3>
+            <span class="px-3 py-1 rounded-full bg-card text-amberSoft text-xs font-semibold border border-amberWarm/30">
+              22:00 – 23:55
+            </span>
+          </div>
+
+          <!-- Vocal Group -->
+          <div class="mb-4">
+            <p class="text-xs font-semibold text-amberWarm mb-2 flex items-center gap-1.5">
+              <span>🎤</span>
+              <span>보컬 (3팀)</span>
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-card border border-offwhite/15 text-sm text-offwhite font-medium">
+                가수 울림
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-card border border-offwhite/15 text-sm text-offwhite font-medium">
+                가수 양승현
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-card border border-offwhite/15 text-sm text-offwhite font-medium">
+                어쿠스틱 브리치즈
+              </span>
+            </div>
+          </div>
+
+          <!-- Dance Group -->
+          <div>
+            <p class="text-xs font-semibold text-peach mb-2 flex items-center gap-1.5">
+              <span>💃</span>
+              <span>댄스 (1팀)</span>
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-card border border-peach/35 text-sm text-offwhite font-medium">
+                L.T.A 댄스팀
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: 책으로 담길 여러분의 이야기 (책 출간·발간 프로젝트) -->
+        <article class="rounded-3xl bg-[#141E3A] border-2 border-[#E0A96D] p-5 sm:p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h3 class="font-display text-xl text-offwhite flex items-center gap-2">
+              <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-peach text-navy text-xs font-bold">02</span>
+              <span>책으로 담길 여러분의 이야기</span>
+            </h3>
+            <span class="px-3 py-1 rounded-full bg-card text-peach text-xs font-semibold border border-peach/35">
+              상시 참여
+            </span>
+          </div>
+          <p class="text-[14.5px] leading-relaxed text-offwhite/90">
+            한 해의 이야기 또는 여러분들의 살아온 날들 등 자유롭게 기록해주세요. 5줄이 아니어도 됩니다! 마음껏 써주시면 한 권의 책으로 출간·발간될 예정이며, 수익금 발생 시 전액 기부됩니다.
+          </p>
+        </article>
+
+        <!-- Card 3: 00:00 플래시 카운트다운 -->
+        <article class="rounded-3xl bg-[#141E3A] border-2 border-[#E0A96D] p-5 sm:p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h3 class="font-display text-xl text-amberSoft flex items-center gap-2">
+              <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-amberSoft text-navy text-xs font-bold">03</span>
+              <span>00:00 플래시 카운트다운</span>
+            </h3>
+            <span class="px-3 py-1 rounded-full bg-amberWarm/20 text-amberSoft text-xs font-semibold border border-amberWarm/45">
+              23:59 – 00:15
+            </span>
+          </div>
+          <p class="text-[14.5px] leading-relaxed text-offwhite/90">
+            자정 정각, 휴대폰 플래시를 켜고 함께 2027년을 맞이합니다.
+          </p>
+        </article>
+
+        <!-- Card 4: 상권 연계 스티커 이벤트 (현장 안내) -->
+        <article class="rounded-3xl bg-[#141E3A] border-2 border-[#E0A96D] p-5 sm:p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h3 class="font-display text-xl text-offwhite flex items-center gap-2">
+              <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-offwhite/85 text-navy text-xs font-bold">04</span>
+              <span>상권 연계 스티커 이벤트</span>
+            </h3>
+            <span class="px-3 py-1 rounded-full bg-card text-amberWarm text-xs font-semibold border border-amberWarm/30">
+              상시
+            </span>
+          </div>
+          <p class="text-[14.5px] leading-relaxed text-offwhite/85">
+            현장에서 받은 스티커를 제휴 매장에 보여주시면 연말 혜택을 드립니다. 자세한 제휴 매장 안내는 현장에서 직접 설명해 드립니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. PROMISE / SAFETY NOTICE SECTION -->
+    <section id="promise" class="py-12 reveal">
+      <div class="rounded-3xl bg-card/90 border-2 border-dashed border-amberWarm/40 p-6 shadow-md">
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <span class="text-xl">🤝</span>
+          <h2 class="font-display text-2xl text-amberSoft">우리의 약속</h2>
+        </div>
+
+        <ul class="space-y-3 text-[14.5px] text-offwhite/90 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="text-amberWarm mt-0.5 shrink-0">•</span>
+            <span>인근 주민과 상권을 존중하는 소규모 시민 참여형 무료 행사입니다.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-amberWarm mt-0.5 shrink-0">•</span>
+            <span>음향은 <strong class="text-amberSoft font-semibold">22:00 ~ 00:15</strong> 외 시간에는 절대 사용하지 않습니다.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-amberWarm mt-0.5 shrink-0">•</span>
+            <span>현장 안전·안내 인력 <strong class="text-amberSoft font-semibold">5~8명</strong>이 상주하여 안전한 동선을 안내합니다.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-amberWarm mt-0.5 shrink-0">•</span>
+            <span>쓰레기는 지정된 봉투에 버려주세요. 행사 종료 후 <strong class="text-amberSoft font-semibold">30분 내</strong> 깨끗하게 원상복구됩니다.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER (ALL INQUIRIES UNIFIED TO INSTAGRAM) -->
+    <footer class="pt-10 pb-6 text-center reveal">
+      <p class="font-display text-2xl text-offwhite mb-2">
+        반복되는 일상에서 오는 행복, 반일오행
+      </p>
+      <p class="text-[13.5px] text-offwhite/75 mb-6 leading-relaxed">
+        모든 행사 및 현장 문의는 인스타그램 DM(@banil_ohaeng)으로 편하게 연락 주세요!
+      </p>
+
+      <a
+        href="https://www.instagram.com/banil_ohaeng/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-friendly whitespace-nowrap inline-flex items-center justify-center gap-2 text-sm sm:text-base px-5 py-3 rounded-full bg-amberWarm text-navy font-display tracking-wide shadow-[0_10px_24px_rgba(224,169,109,0.28)]"
+      >
+        <span>📸</span>
+        <span>인스타그램 @banil_ohaeng</span>
+      </a>
+
+      <p class="text-[11px] text-offwhite/45 mt-10">
+        © 2026 반일오행. 행복한 새해 맞이해요!
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Subtle floating night stars
+    (function createSparkles() {
+      const container = document.getElementById('sparkle-field');
+      const colors = ['#F8F9FA', '#E0A96D', '#F3D5B5'];
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle';
+        const size = Math.random() * 3.5 + 2;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.setProperty('--dur', `${Math.random() * 3 + 3.5}s`);
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        container.appendChild(dot);
+      }
+    })();
+
+    // 2. Live Countdown Timer to 2027-01-01T00:00:00+09:00
+    (function startCountdown() {
+      const targetTime = new Date('2027-01-01T00:00:00+09:00').getTime();
+      const grid = document.getElementById('countdown-grid');
+      const elHappy = document.getElementById('cd-happy');
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function update() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          grid.classList.add('hidden');
+          elHappy.classList.remove('hidden');
+          return;
+        }
+        elDays.textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
+        elHours.textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
+        elMinutes.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
+        elSeconds.textContent = pad(Math.floor((diff / 1000) % 60));
+      }
+
+      update();
+      setInterval(update, 1000);
+    })();
+
+    // 3. Smooth Scroll Reveal
+    (function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      els.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
